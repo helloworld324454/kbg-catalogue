@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>KBG Catalogue</title>
+<style>
+:root{color-scheme:light}
+*{box-sizing:border-box}
+body{margin:0;background:#dfe1e6;color:#1c1f3a;font:16px/1.5 system-ui,sans-serif}
+main{max-width:1000px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr);gap:10px}
+.pg{overflow:auto;background:#fff;overscroll-behavior-x:contain}
+.pg button{display:block;width:100%;padding:0;border:0;background:none;cursor:zoom-in}
+.pg.big button{width:230%;cursor:zoom-out}
+.pg button:focus-visible{outline:3px solid #2b2f92;outline-offset:-3px}
+img{display:block;width:100%;height:auto}
+p{margin:0;padding:10px 16px;text-align:center;background:#23286b;color:#fff}
+</style></head><body>
+<p>Tap any page to zoom in. Tap again to zoom out.</p>
+<main>
+<div class="pg"><button aria-label="Zoom page 1"><img src="p-1.jpg" width="1700" height="2200" alt="KBG catalogue cover: Holding tight till forever"></button></div>
+<div class="pg"><button aria-label="Zoom page 2"><img src="p-2.jpg" width="1700" height="2200" alt="KBG True Prime Channel and KBG Ultra Prime Channel: main, cross and angle channel specifications"></button></div>
+<div class="pg"><button aria-label="Zoom page 3"><img loading="lazy" src="p-3.jpg" width="1700" height="2200" alt="KBG Premium Coat Channel and KBG Classic T-Grids specifications"></button></div>
+<div class="pg"><button aria-label="Zoom page 4"><img loading="lazy" src="p-4.jpg" width="1700" height="2200" alt="KBG Jalli, section, perimeter and inter ceiling channel specifications"></button></div>
+<div class="pg"><button aria-label="Zoom page 5"><img loading="lazy" src="p-5.jpg" width="1700" height="2200" alt="KBG Accessories: soffit cleat, drywall screw and fasteners"></button></div>
+<div class="pg"><button aria-label="Zoom page 6"><img loading="lazy" src="p-6.jpg" width="1700" height="2200" alt="Back cover: a product of Sona Industries India"></button></div>
+</main>
+<script>
+for(const b of document.querySelectorAll('.pg button'))b.addEventListener('click',e=>{
+  const d=b.parentElement,r=b.getBoundingClientRect();
+  const fx=e.detail?(e.clientX-r.left)/r.width:0,fy=e.detail?(e.clientY-r.top)/r.height:0;
+  d.classList.toggle('big');
+  const n=b.getBoundingClientRect();
+  d.scrollLeft=fx*n.width-d.clientWidth/2;
+  if(e.detail)scrollBy(0,n.top+fy*n.height-e.clientY);
+});
+</script></body></html>
